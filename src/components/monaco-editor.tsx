@@ -43,8 +43,10 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
       onChange={handleEditorChange}
       onMount={handleEditorDidMount}
       options={{
-        fontSize: 14,
-        minimap: { enabled: true },
+        fontSize: 13,
+        fontFamily: "'JetBrains Mono', 'Fira Code', 'Cascadia Code', Menlo, Monaco, 'Courier New', monospace",
+        fontLigatures: true,
+        minimap: { enabled: false },
         scrollBeyondLastLine: false,
         wordWrap: "on",
         lineNumbers: "on",
@@ -54,11 +56,21 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
         automaticLayout: true,
         formatOnPaste: true,
         formatOnType: true,
-        padding: { top: 10 },
+        padding: { top: 12, bottom: 12 },
         suggestOnTriggerCharacters: true,
         quickSuggestions: true,
         bracketPairColorization: {
           enabled: true,
+        },
+        smoothScrolling: true,
+        cursorBlinking: "smooth",
+        cursorSmoothCaretAnimation: "on",
+        renderLineHighlight: "gutter",
+        overviewRulerBorder: false,
+        hideCursorInOverviewRuler: true,
+        scrollbar: {
+          verticalScrollbarSize: 6,
+          horizontalScrollbarSize: 6,
         },
       }}
       loading={
@@ -68,11 +80,12 @@ export const MonacoEditor: React.FC<MonacoEditorProps> = ({
             alignItems: "center",
             justifyContent: "center",
             height: "100%",
-            background: theme === "vs-dark" ? "#1e1e1e" : "#ffffff",
-            color: theme === "vs-dark" ? "#ffffff" : "#000000",
+            background: "#1e1e2e",
+            color: "#6c7086",
+            fontSize: "13px",
           }}
         >
-          Loading Monaco Editor...
+          Loading editor...
         </div>
       }
     />
